@@ -1,50 +1,93 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var pageTitle = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - TaskFlow.Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/TaskFlow.Web.styles.css" asp-append-version="true"/>
-</head>
-<body>
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TaskFlow.Web</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-</header>
-<div class="container">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
-</div>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "TaskFlow" : $"{pageTitle} · TaskFlow")</title>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2026 - TaskFlow.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="tf-app">
+    <a class="tf-skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="tf-shell @(isAuthenticated ? null : "tf-shell--no-sidebar")">
+        @if (isAuthenticated)
+        {
+            <partial name="_Sidebar" />
+            <div class="tf-sidebar-backdrop" data-tf-sidebar-close aria-hidden="true"></div>
+        }
+
+        <div class="tf-main">
+            <header class="tf-topbar">
+                <div class="tf-topbar-left">
+                    @if (isAuthenticated)
+                    {
+                        <button type="button" class="tf-icon-btn d-lg-none" data-tf-sidebar-toggle
+                                aria-controls="tf-sidebar" aria-expanded="false" aria-label="Open navigation">
+                            <i class="bi bi-list" aria-hidden="true"></i>
+                        </button>
+                    }
+                    else
+                    {
+                        <a class="tf-brand tf-brand--light" asp-controller="Home" asp-action="Index" aria-label="TaskFlow home">
+                            <partial name="_BrandMark" />
+                            <span class="tf-brand-name">TaskFlow</span>
+                        </a>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(pageTitle))
+                    {
+                        <nav aria-label="Breadcrumb" class="tf-breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item d-none d-sm-block">
+                                    <a asp-controller="Home" asp-action="Index">TaskFlow</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">@pageTitle</li>
+                            </ol>
+                        </nav>
+                    }
+                </div>
+
+                <div class="tf-topbar-right">
+                    @if (isAuthenticated)
+                    {
+                        @* Placeholder: no search endpoint exists yet. *@
+                        <form class="tf-search d-none d-md-block" role="search" data-tf-placeholder-form>
+                            <label for="tf-global-search" class="visually-hidden">Search</label>
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="tf-global-search" type="search" class="form-control" placeholder="Search tasks, projects, people…" autocomplete="off" />
+                        </form>
+
+                        @* Placeholder: notifications are not implemented yet. *@
+                        <button type="button" class="tf-icon-btn" aria-label="Notifications (coming soon)" title="Notifications (coming soon)">
+                            <i class="bi bi-bell" aria-hidden="true"></i>
+                        </button>
+                    }
+
+                    @await Component.InvokeAsync("CurrentUser")
+                </div>
+            </header>
+
+            <main id="main-content" class="tf-content" tabindex="-1">
+                @RenderBody()
+            </main>
+
+            <footer class="tf-footer">
+                <span>&copy; @DateTime.Now.Year TaskFlow</span>
+            </footer>
+        </div>
     </div>
-</footer>
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
