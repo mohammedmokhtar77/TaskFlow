@@ -52,6 +52,23 @@ public class AccountController : Controller
             return View(model);
         }
 
+        // Assign the default role to the new user
+        var roleResult = await _userManager.AddToRoleAsync(applicationUser, "Employee");
+
+        if (!roleResult.Succeeded)
+        {
+            // Remove the user if role assignment fails
+            await _userManager.DeleteAsync(applicationUser);
+
+            foreach (var error in roleResult.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return View(model);
+        }
+
+        // Sign in the user after successful registration and role assignment
         await _signInManager.SignInAsync(applicationUser, isPersistent: false);
         return RedirectToAction("Index", "Home");
     }
