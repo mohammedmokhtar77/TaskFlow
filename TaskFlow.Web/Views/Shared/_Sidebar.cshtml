@@ -1,0 +1,71 @@
+@*
+    Primary navigation.
+
+    To turn a placeholder into a real link later, fill in its Controller and Action below.
+    Items with an empty Controller render as disabled "Soon" entries, so no broken links ship.
+    The active item is detected from the current route's controller.
+*@
+@{
+    var routeValues = ViewContext.RouteData.Values;
+    var currentController = Convert.ToString(routeValues["controller"]) ?? string.Empty;
+
+    var items = new[]
+    {
+        (Section: "Workspace", Label: "Dashboard",    Icon: "bi-grid-1x2",       Controller: "Home", Action: "Index"),
+        (Section: "Workspace", Label: "My Tasks",     Icon: "bi-check2-square",  Controller: "",     Action: ""),
+        (Section: "Workspace", Label: "Projects",     Icon: "bi-kanban",         Controller: "",     Action: ""),
+        (Section: "Workspace", Label: "Team Members", Icon: "bi-people",         Controller: "",     Action: ""),
+        (Section: "Workspace", Label: "Reports",      Icon: "bi-bar-chart-line", Controller: "",     Action: ""),
+        (Section: "Preferences", Label: "Settings",   Icon: "bi-gear",           Controller: "",     Action: "")
+    };
+}
+
+<aside id="tf-sidebar" class="tf-sidebar" aria-label="Sidebar">
+    <div class="tf-sidebar-header">
+        <a class="tf-brand" asp-controller="Home" asp-action="Index" aria-label="TaskFlow home">
+            <partial name="_BrandMark" />
+            <span class="tf-brand-name">TaskFlow</span>
+        </a>
+        <button type="button" class="tf-icon-btn tf-icon-btn--on-dark d-lg-none" data-tf-sidebar-close aria-label="Close navigation">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <nav class="tf-nav" aria-label="Main navigation">
+        @foreach (var group in items.GroupBy(i => i.Section))
+        {
+            <div class="tf-nav-group">
+                <p class="tf-nav-heading">@group.Key</p>
+                <ul class="tf-nav-list">
+                    @foreach (var item in group)
+                    {
+                        var isPlaceholder = string.IsNullOrEmpty(item.Controller);
+                        var isActive = !isPlaceholder &&
+                                       string.Equals(item.Controller, currentController, StringComparison.OrdinalIgnoreCase);
+
+                        <li>
+                            @if (isPlaceholder)
+                            {
+                                <a class="tf-nav-link is-placeholder" aria-disabled="true" title="Coming soon">
+                                    <i class="bi @item.Icon" aria-hidden="true"></i>
+                                    <span class="tf-nav-label">@item.Label</span>
+                                    <span class="tf-nav-soon">Soon</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="tf-nav-link @(isActive ? "is-active" : null)"
+                                   asp-controller="@item.Controller"
+                                   asp-action="@item.Action"
+                                   aria-current="@(isActive ? "page" : null)">
+                                    <i class="bi @item.Icon" aria-hidden="true"></i>
+                                    <span class="tf-nav-label">@item.Label</span>
+                                </a>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </nav>
+</aside>
