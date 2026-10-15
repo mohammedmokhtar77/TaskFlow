@@ -2,12 +2,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Data.Context;
 using TaskFlow.Domain.Entities;
-
+using TaskFlow.Web.Identity;
 namespace TaskFlow.Web;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +32,11 @@ public class Program
             ).AddEntityFrameworkStores<TaskFlowDbContext>()
             .AddDefaultTokenProviders();
         var app = builder.Build();
+        
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await IdentitySeeder.SeedRolesAsync(scope.ServiceProvider);
+        }
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
