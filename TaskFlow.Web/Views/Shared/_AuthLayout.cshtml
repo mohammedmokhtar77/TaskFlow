@@ -1,0 +1,35 @@
+@{
+    var pageTitle = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "TaskFlow" : $"{pageTitle} · TaskFlow")</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="tf-auth">
+    <main class="tf-auth-shell" id="main-content">
+        <a class="tf-brand tf-brand--light tf-auth-brand" asp-controller="Home" asp-action="Index" aria-label="TaskFlow home">
+            <partial name="_BrandMark" />
+            <span class="tf-brand-name">TaskFlow</span>
+        </a>
+
+        <div class="tf-auth-card">
+            @RenderBody()
+        </div>
+
+        <p class="tf-auth-footer">&copy; @DateTime.Now.Year TaskFlow</p>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
