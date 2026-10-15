@@ -1,8 +1,164 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="taskflow-hero">
+    <div class="hero-content">
+        <span class="hero-badge">
+            <span class="status-dot"></span>
+            Your workspace, organized
+        </span>
+
+        <h1>
+            Great teamwork starts with
+            <span class="hero-highlight">TaskFlow.</span>
+        </h1>
+
+        <p class="hero-description">
+            Plan projects, manage tasks, and keep your team aligned.
+            Everything you need to turn great ideas into meaningful results.
+        </p>
+
+        <div class="hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Home"
+                   asp-action="Dashboard"
+                   class="btn btn-primary btn-lg hero-primary-btn">
+                    Go to Dashboard
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="btn btn-primary btn-lg hero-primary-btn">
+                    Get Started
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="btn btn-outline-secondary btn-lg hero-secondary-btn">
+                    Sign In
+                </a>
+            }
+        </div>
+
+        <div class="hero-trust">
+            <span class="trust-check" aria-hidden="true">✓</span>
+            <span>Simple workflows. Clear priorities. Better collaboration.</span>
+        </div>
+    </div>
+
+    <div class="hero-visual" aria-label="TaskFlow workspace preview">
+        <div class="preview-window">
+            <div class="preview-header">
+                <div>
+                    <span class="preview-eyebrow">WORKSPACE</span>
+                    <h3>Project Overview</h3>
+                </div>
+
+                <span class="preview-menu" aria-hidden="true">•••</span>
+            </div>
+
+            <div class="preview-stats">
+                <div class="preview-stat">
+                    <span class="stat-icon projects-icon">P</span>
+                    <div>
+                        <span class="stat-label">Projects</span>
+                        <strong>Stay organized</strong>
+                    </div>
+                </div>
+
+                <div class="preview-stat">
+                    <span class="stat-icon tasks-icon">✓</span>
+                    <div>
+                        <span class="stat-label">Tasks</span>
+                        <strong>Track progress</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-divider"></div>
+
+            <div class="preview-section-heading">
+                <h4>Team workflow</h4>
+                <span class="preview-live">
+                    <span class="status-dot"></span>
+                    In progress
+                </span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="workflow-check completed">✓</span>
+                <div class="workflow-info">
+                    <strong>Define project goals</strong>
+                    <span>Planning</span>
+                </div>
+                <span class="workflow-status status-done">Done</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="workflow-check active-check">↗</span>
+                <div class="workflow-info">
+                    <strong>Build the next milestone</strong>
+                    <span>Development</span>
+                </div>
+                <span class="workflow-status status-active">Active</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="workflow-check pending-check">○</span>
+                <div class="workflow-info">
+                    <strong>Review team deliverables</strong>
+                    <span>Quality review</span>
+                </div>
+                <span class="workflow-status status-pending">Upcoming</span>
+            </div>
+
+            <div class="preview-footer">
+                <span class="footer-avatar">T</span>
+                <span>One team. One shared goal.</span>
+                <span class="footer-arrow" aria-hidden="true">↗</span>
+            </div>
+        </div>
+
+        <div class="floating-note">
+            <span class="floating-note-icon">✓</span>
+            <div>
+                <strong>Progress, made visible</strong>
+                <span>Keep moving forward</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="features-heading">
+        <span class="section-eyebrow">BUILT FOR YOUR TEAM</span>
+        <h2>Less chaos. More progress.</h2>
+        <p>Everything your team needs to stay focused and get work done.</p>
+    </div>
+
+    <div class="features-grid">
+        <article class="feature-card">
+            <div class="feature-icon feature-icon-blue">↗</div>
+            <h3>Project Management</h3>
+            <p>Keep projects structured, define ownership, and follow progress from start to finish.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon feature-icon-purple">✓</div>
+            <h3>Task Tracking</h3>
+            <p>Organize priorities, assign responsibilities, and make every next step clear.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon feature-icon-green">◎</div>
+            <h3>Team Collaboration</h3>
+            <p>Bring your team's work together so everyone understands what matters most.</p>
+        </article>
+    </div>
+</section>
